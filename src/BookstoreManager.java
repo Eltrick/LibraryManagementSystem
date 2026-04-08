@@ -101,6 +101,13 @@ public class BookstoreManager extends JFrame {
         }
     }
 
+    private void clear() {
+        titleField.setText("");
+        authorField.setText("");
+        priceField.setText("");
+        quantityField.setText("");
+    }
+
     private void add() {
         try {
             dao.add(new Book(0,
@@ -110,6 +117,7 @@ public class BookstoreManager extends JFrame {
                     Integer.parseInt(quantityField.getText())
             ));
             loadData();
+            clear();
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error adding book");
         }
@@ -127,6 +135,7 @@ public class BookstoreManager extends JFrame {
                     Integer.parseInt(quantityField.getText())
             ));
             loadData();
+            clear();
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error updating book");
         }

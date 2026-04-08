@@ -49,10 +49,10 @@ public class BookstoreCashier extends JFrame {
 
         JPanel searchPanel = new JPanel();
         searchField = new JTextField(15);
-        searchField.addActionListener(e -> search());
+        searchField.addActionListener(_ -> search());
         searchPanel.add(new JLabel("Search"));
         searchPanel.add(searchField);
-        searchPanel.add(btn("Search", e -> search()));
+        searchPanel.add(btn("Search", _ -> search()));
 
         add(searchPanel, BorderLayout.NORTH);
 
@@ -68,10 +68,12 @@ public class BookstoreCashier extends JFrame {
         right.add(new JScrollPane(cartTable), BorderLayout.CENTER);
 
         JPanel cartBottom = new JPanel();
+        JButton refresh = new JButton("Refresh");
         JButton addToCart = new JButton("Add to Cart");
         JButton checkout = new JButton("Checkout");
         totalLabel = new JLabel("Total: 0");
 
+        cartBottom.add(refresh);
         cartBottom.add(addToCart);
         cartBottom.add(checkout);
         cartBottom.add(totalLabel);
@@ -83,8 +85,9 @@ public class BookstoreCashier extends JFrame {
 
         left.setPreferredSize(new Dimension(500, 600));
 
-        addToCart.addActionListener(e -> addToCart());
-        checkout.addActionListener(e -> checkout());
+        refresh.addActionListener(_ -> loadBooks());
+        addToCart.addActionListener(_ -> addToCart());
+        checkout.addActionListener(_ -> checkout());
     }
 
     private void loadBooks() {
@@ -180,7 +183,7 @@ public class BookstoreCashier extends JFrame {
         }
     }
 
-    public static void main(String[] args) {
+    static void main() {
         SwingUtilities.invokeLater(() -> new BookstoreCashier().setVisible(true));
     }
 }
