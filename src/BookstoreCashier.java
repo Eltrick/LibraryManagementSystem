@@ -2,6 +2,8 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.sql.*;
 
 public class BookstoreCashier extends JFrame {
@@ -44,8 +46,19 @@ public class BookstoreCashier extends JFrame {
     private void initUI() {
         setLayout(new BorderLayout());
 
-        bookModel = new DefaultTableModel(new String[]{"ID","Title","Author","Price","Qty"},0);
+        bookModel = new DefaultTableModel(new String[]{"ID","Title","Author","Price","Qty"},0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
         bookTable = new JTable(bookModel);
+        bookTable.addMouseListener(new MouseAdapter() {
+            public void mouseClicked(MouseEvent e) {
+                addToCart();
+            }
+        });
 
         JPanel searchPanel = new JPanel();
         searchField = new JTextField(15);
@@ -115,9 +128,20 @@ public class BookstoreCashier extends JFrame {
         int bookId = (int) bookModel.getValueAt(row, 0);
         String title = bookModel.getValueAt(row, 1).toString();
         double price = (double) bookModel.getValueAt(row, 3);
+        int stock = (int) bookModel.getValueAt(row, 4);
+
+        if (stock <= 0) {
+            JOptionPane.showMessageDialog(this, "Out of stock");
+            return;
+        }
 
         String qtyStr = JOptionPane.showInputDialog("Enter quantity:");
         int qty = Integer.parseInt(qtyStr);
+
+        if (qty > stock) {
+            JOptionPane.showMessageDialog(this, "Not enough stock");
+            return;
+        }
 
         double subtotal = price * qty;
 
